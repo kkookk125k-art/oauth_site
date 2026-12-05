@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ЮMoney — возврат авторизации</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }
+    code { background: #f3f3f3; padding: .1rem .3rem; border-radius: .25rem; word-break: break-all; }
+    .warn { color: #8a1f11; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Возврат авторизации ЮMoney</h1>
+  <p id="status">Читаю параметры…</p>
+  <pre id="code" hidden></pre>
+  <p class="warn">Не пересылайте этот <code>code</code> никому. Код одноразовый, живёт меньше минуты. Обменяйте его на <code>access_token</code> сразу и не публикуйте секреты.</p>
+  <p>Ничего не отправляется на сервер этой страницы.</p>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var code = p.get("code");
+      var error = p.get("error");
+      var statusEl = document.getElementById("status");
+      var codeEl = document.getElementById("code");
+      if (error) {
+        statusEl.textContent = "Ошибка авторизации: " + error +
+          (p.get("error_description") ? " — " + p.get("error_description") : "");
+        return;
+      }
+      if (code) {
+        statusEl.textContent = "Получен временный code (одноразовый, <1 минуты):";
+        codeEl.hidden = false;
+        codeEl.textContent = code; // textContent, без HTML-инъекций; ничего не отправляем
+        return;
+      }
+      statusEl.textContent = "Параметры code/error не найдены.";
+    })();
+  </script>
+</body>
+</html>
